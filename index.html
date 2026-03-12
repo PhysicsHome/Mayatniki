@@ -1,0 +1,2395 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Лаборатория маятников — период колебаний (9 класс)</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#18202a;
+      --muted:#5b6777;
+      --line:#e3e7ef;
+      --accent:#2b6cff;
+      --good:#00a36c;
+      --warn:#ffb020;
+      --danger:#ff4d4d;
+      --shadow:0 10px 26px rgba(12,22,44,.08);
+      --radius:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--sans);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      background:rgba(246,247,251,.9);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width:1280px;
+      margin:0 auto;
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:10px; min-width:220px;}
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7aa8ff);
+      box-shadow:var(--shadow);
+    }
+    .brand h1{margin:0; font-size:14px; line-height:1.15; font-weight:900;}
+    .brand small{display:block; color:var(--muted); font-weight:700; margin-top:2px; font-size:12px;}
+    .tabs{display:flex; gap:8px; flex-wrap:wrap}
+    .tab{
+      appearance:none; border:1px solid var(--line);
+      background:var(--card);
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:900;
+      font-size:13px;
+      color:var(--text);
+      box-shadow:0 2px 0 rgba(0,0,0,.03);
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .tab.active{
+      border-color: rgba(43,108,255,.35);
+      background: rgba(43,108,255,.10);
+      color:#123b9e;
+    }
+    .container{max-width:1280px; margin:0 auto; padding:12px;}
+    .grid{
+      display:grid;
+      grid-template-columns: 340px minmax(320px,1fr) 420px;
+      gap:12px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:12px 12px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card .hd h2{margin:0; font-size:14px; font-weight:950; letter-spacing:.2px;}
+    .card .bd{padding:12px;}
+    .muted{color:var(--muted)}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:8px;
+    }
+    .kpi .box{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      background:#fbfcff;
+    }
+    .kpi .label{font-size:11px;color:var(--muted);font-weight:900}
+    .kpi .value{font-size:16px; font-weight:950; margin-top:2px; font-family: var(--mono);}
+    .btnbar{display:flex; gap:8px; flex-wrap:wrap}
+    button.btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:950;
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .btn.primary{border-color:rgba(43,108,255,.35); background:rgba(43,108,255,.10); color:#123b9e}
+    .btn.good{border-color:rgba(0,163,108,.35); background:rgba(0,163,108,.10); color:#0a5d43}
+    .btn.warn{border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.16); color:#7a4f00}
+    .btn.danger{border-color:rgba(255,77,77,.35); background:rgba(255,77,77,.10); color:#8a1f1f}
+    .btn:active{transform:translateY(1px)}
+    .seg{
+      display:flex;
+      border:1px solid var(--line);
+      border-radius:12px;
+      overflow:hidden;
+      background:#fbfcff;
+    }
+    .seg button{
+      flex:1;
+      border:0;
+      background:transparent;
+      padding:10px 10px;
+      font-weight:950;
+      font-size:12px;
+      cursor:pointer;
+      color:var(--muted);
+    }
+    .seg button.active{background:rgba(43,108,255,.10); color:#123b9e;}
+    .field{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
+    .field label{
+      font-size:12px;
+      font-weight:950;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+    }
+    input[type="range"]{width:100%}
+    input[type="number"], select, textarea, input[type="text"]{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 10px;
+      font-size:14px;
+      font-weight:800;
+      outline:none;
+      background:#fbfcff;
+    }
+    textarea{min-height:72px; resize:vertical}
+    .note{
+      padding:10px 12px;
+      border:1px dashed rgba(43,108,255,.35);
+      background:rgba(43,108,255,.06);
+      border-radius:12px;
+      font-size:12px;
+      color:#123b9e;
+      font-weight:750;
+    }
+    .warnnote{
+      padding:10px 12px;
+      border:1px dashed rgba(255,176,32,.55);
+      background:rgba(255,176,32,.16);
+      border-radius:12px;
+      font-size:12px;
+      color:#7a4f00;
+      font-weight:950;
+      display:none;
+    }
+    .canvasWrap{padding:10px 12px 12px; display:flex; flex-direction:column; gap:10px;}
+    canvas{
+      width:100%;
+      height:auto;
+      display:block;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:linear-gradient(180deg,#ffffff,#fbfcff);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+      touch-action:none;
+    }
+    .canvasMeta{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;}
+    .pill{
+      border:1px solid var(--line);
+      background:#fbfcff;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      font-weight:950;
+      color:var(--muted);
+      display:flex; gap:8px; align-items:center;
+      user-select:none;
+    }
+    .pill b{color:var(--text)}
+    details{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 10px;
+      background:#fbfcff;
+    }
+    details summary{cursor:pointer; font-weight:950; color:var(--text); outline:none;}
+    details p, details li{
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.35;
+      font-size:13px;
+    }
+    .rightStack{display:flex; flex-direction:column; gap:12px}
+    .graphGrid{display:grid; grid-template-columns:1fr; gap:10px;}
+    .graphHeader{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+    .graphHeader .mini{font-size:12px; font-weight:950; color:var(--muted)}
+    .zoomBar{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+    .zoomBar .btn{padding:8px 10px; border-radius:10px; font-size:12px}
+    .zoomBar input[type="range"]{width:120px}
+    .tableWrap{
+      max-height:260px;
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fbfcff;
+    }
+    table{width:100%; border-collapse:collapse; font-size:12px;}
+    th,td{padding:8px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+    th{
+      position:sticky; top:0;
+      background:#f2f5ff;
+      font-weight:950;
+      color:#123b9e;
+      z-index:2;
+    }
+    td{color:var(--muted); font-weight:800}
+    td strong{color:var(--text)}
+    .selrow{background:rgba(43,108,255,.08)}
+    .paramPill{
+      display:inline-block;
+      margin:2px 4px 2px 0;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#ffffff;
+      color:var(--muted);
+      font-weight:950;
+      font-size:11px;
+      white-space:nowrap;
+    }
+    .paramPill.hl{
+      border-color:rgba(255,176,32,.55);
+      background:rgba(255,176,32,.18);
+      color:#7a4f00;
+    }
+    .task{
+      border:1px solid var(--line);
+      background:#fbfcff;
+      border-radius:12px;
+      padding:10px;
+    }
+    .task h3{margin:0 0 6px; font-size:13px; font-weight:990;}
+    .task p{margin:0 0 8px; color:var(--muted); font-weight:800; font-size:13px; line-height:1.3}
+    .task .answer{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .task .badge{
+      display:inline-block;
+      border-radius:999px;
+      padding:4px 8px;
+      font-size:11px;
+      font-weight:990;
+      border:1px solid var(--line);
+      background:white;
+      color:var(--muted);
+    }
+    .task .badge.ok{border-color:rgba(0,163,108,.35); background:rgba(0,163,108,.12); color:#0a5d43}
+    .task .badge.bad{border-color:rgba(255,77,77,.35); background:rgba(255,77,77,.12); color:#8a1f1f}
+    .footer{
+      margin-top:10px;
+      color:var(--muted);
+      font-weight:900;
+      font-size:12px;
+      text-align:center;
+      padding:10px 8px 16px;
+    }
+    @media (max-width: 1100px){
+      .grid{grid-template-columns: 340px 1fr}
+      .rightStack{grid-column: 1 / -1}
+    }
+    @media (max-width: 820px){
+      .grid{grid-template-columns: 1fr}
+      .brand{min-width:auto}
+      .kpi{grid-template-columns:1fr 1fr}
+      .tableWrap{max-height:220px}
+      .topbar-inner{gap:8px}
+      .tab{padding:8px 10px}
+      canvas{border-radius:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Лаборатория маятников: <span class="muted">от чего зависит период?</span></h1>
+          <small>9 класс • эксперименты, измерения, графики • без формул на экране</small>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Режимы">
+        <button class="tab active" data-mode="math" role="tab" aria-selected="true">Математический</button>
+        <button class="tab" data-mode="spring" role="tab" aria-selected="false">Пружинный</button>
+        <button class="tab" data-mode="physical" role="tab" aria-selected="false">Физический</button>
+        <button class="tab" data-mode="compare" role="tab" aria-selected="false">Сравнение</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <!-- LEFT -->
+      <div class="card" id="controlsCard">
+        <div class="hd">
+          <h2>Управление и параметры</h2>
+          <span class="pill"><span>⏱️</span><b id="simTime">0.00 с</b></span>
+        </div>
+        <div class="bd">
+          <div class="btnbar" style="margin-bottom:10px">
+            <button class="btn primary" id="btnStart">Старт</button>
+            <button class="btn" id="btnPause">Пауза</button>
+            <button class="btn danger" id="btnReset">Сброс</button>
+          </div>
+
+          <div class="field">
+            <label>Скорость времени</label>
+            <div class="seg" id="timeScaleSeg" aria-label="Скорость">
+              <button data-ts="0.5">×0.5</button>
+              <button data-ts="1" class="active">×1</button>
+              <button data-ts="2">×2</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Масштаб вида <span id="viewScaleLabel" class="muted">100%</span></label>
+            <input id="viewScale" type="range" min="50" max="200" step="1" value="100" />
+            <div class="btnbar" style="margin-top:6px">
+              <button class="btn" id="viewMinus">–</button>
+              <button class="btn" id="viewPlus">+</button>
+              <button class="btn" id="viewReset">Сброс масштаба</button>
+            </div>
+          </div>
+
+          <div class="note" style="margin:10px 0">
+            Цель: <b>самостоятельно</b> выяснить, от чего зависит период.
+            Делайте серии опытов: <b>фиксируйте</b> одни параметры, <b>меняйте</b> один, измеряйте период по N колебаниям и сохраняйте в таблицу.
+          </div>
+
+          <div class="field">
+            <label>Режим колебаний</label>
+            <div class="seg" id="ampModeSeg">
+              <button data-ampmode="small" class="active">Малые</button>
+              <button data-ampmode="large">Большие</button>
+            </div>
+          </div>
+
+          <!-- controls: math -->
+          <div id="controls_math" class="controlsBlock">
+            <div class="field">
+              <label>Длина нити <span id="mathLVal" class="muted"></span></label>
+              <input id="mathL" type="range" min="0.2" max="2.5" step="0.01" value="1.00" />
+            </div>
+            <div class="field">
+              <label>Масса груза <span id="mathMVal" class="muted"></span></label>
+              <input id="mathM" type="range" min="0.05" max="3.0" step="0.01" value="0.50" />
+            </div>
+            <div class="field">
+              <label>Амплитуда (угол) <span id="mathAVal" class="muted"></span></label>
+              <input id="mathA" type="range" min="2" max="15" step="1" value="10" />
+            </div>
+            <div class="field">
+              <label>Сопротивление воздуха</label>
+              <select id="mathAir">
+                <option value="0">Нет</option>
+                <option value="1" selected>Слабое</option>
+                <option value="2">Сильнее</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- controls: spring -->
+          <div id="controls_spring" class="controlsBlock" style="display:none">
+            <div class="field">
+              <label>Жёсткость пружины <span id="sprKVal" class="muted"></span></label>
+              <input id="sprK" type="range" min="5" max="60" step="0.5" value="20" />
+            </div>
+            <div class="field">
+              <label>Масса груза <span id="sprMVal" class="muted"></span></label>
+              <input id="sprM" type="range" min="0.05" max="3.0" step="0.01" value="0.50" />
+            </div>
+            <div class="field">
+              <label>Амплитуда (смещение) <span id="sprAVal" class="muted"></span></label>
+              <input id="sprA" type="range" min="0.01" max="0.25" step="0.005" value="0.08" />
+            </div>
+            <div class="field">
+              <label>Затухание <span id="sprDVal" class="muted"></span></label>
+              <input id="sprD" type="range" min="0" max="1" step="0.01" value="0.05" />
+            </div>
+          </div>
+
+          <!-- controls: physical -->
+          <div id="controls_physical" class="controlsBlock" style="display:none">
+            <div class="field">
+              <label>Тип тела</label>
+              <select id="phyType">
+                <option value="rod" selected>Стержень</option>
+                <option value="plate">Пластина</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Длина/размер <span id="phyLVal" class="muted"></span></label>
+              <input id="phyL" type="range" min="0.2" max="2.0" step="0.01" value="1.00" />
+            </div>
+            <div class="field">
+              <label>Масса <span id="phyMVal" class="muted"></span></label>
+              <input id="phyM" type="range" min="0.05" max="5.0" step="0.01" value="1.00" />
+            </div>
+            <div class="field">
+              <label>Положение оси (по длине) <span id="phyAxisVal" class="muted"></span></label>
+              <input id="phyAxis" type="range" min="0" max="100" step="1" value="15" />
+            </div>
+            <div class="field">
+              <label>Амплитуда (угол) <span id="phyAVal" class="muted"></span></label>
+              <input id="phyA" type="range" min="2" max="15" step="1" value="10" />
+            </div>
+            <div class="field">
+              <label>Затухание <span id="phyDVal" class="muted"></span></label>
+              <input id="phyD" type="range" min="0" max="1" step="0.01" value="0.03" />
+            </div>
+            <div class="warnnote" id="phyWarn">
+              ⚠️ Ось очень близко к центру масс: маятник почти не «хочет» возвращаться. Сдвиньте ось ближе к краю.
+            </div>
+          </div>
+
+          <!-- controls: compare -->
+          <div id="controls_compare" class="controlsBlock" style="display:none">
+            <div class="field">
+              <label>Маятник A (для измерений и вывода)</label>
+              <select id="cmpA">
+                <option value="math" selected>Математический</option>
+                <option value="spring">Пружинный</option>
+                <option value="physical">Физический</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Маятник B</label>
+              <select id="cmpB">
+                <option value="math">Математический</option>
+                <option value="spring" selected>Пружинный</option>
+                <option value="physical">Физический</option>
+              </select>
+            </div>
+            <div class="note">
+              В «Сравнении» используются текущие настройки каждого маятника из его вкладки.
+              Измерения и сохранение в таблицу относятся к <b>маятнику A</b>.
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line); margin:12px 0">
+
+          <div class="hd" style="padding:0 0 8px; border:0">
+            <h2 style="font-size:14px;margin:0">Измерения периода</h2>
+            <span class="pill"><span>📏</span><b id="measStatus">готово</b></span>
+          </div>
+
+          <div class="field">
+            <label>N колебаний</label>
+            <select id="measN">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Способ измерения</label>
+            <select id="measMode">
+              <option value="manual" selected>Ручной (я отмечаю)</option>
+              <option value="auto">Авто (по прохождениям)</option>
+            </select>
+          </div>
+
+          <div class="btnbar" style="margin:8px 0 10px">
+            <button class="btn good" id="measStart">Начать измерение</button>
+            <button class="btn" id="measMark">Отметить колебание</button>
+            <button class="btn" id="measCancel">Отмена</button>
+          </div>
+
+          <div class="kpi" style="margin-bottom:10px">
+            <div class="box">
+              <div class="label">Измеренный период (средний)</div>
+              <div class="value" id="measT">—</div>
+            </div>
+            <div class="box">
+              <div class="label">Разброс (min…max)</div>
+              <div class="value" id="measSpread">—</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Комментарий к измерению</label>
+            <input id="measNote" type="text" placeholder="Например: «менял только длину»" />
+          </div>
+
+          <div class="btnbar">
+            <button class="btn primary" id="saveRow">Сохранить измерение в таблицу</button>
+          </div>
+
+          <details style="margin-top:10px">
+            <summary>Как отмечать колебания (без формул)</summary>
+            <p>
+              Для точности берите <b>10–20 колебаний</b>. В ручном режиме:
+              нажмите «Отметить колебание» <b>в одинаковой фазе</b>,
+              например каждый раз на <b>правом максимуме</b> (или максимальном смещении вниз — для пружины).
+              Первая отметка — это <b>старт</b>, затем отметьте ещё N раз (по одному колебанию).
+            </p>
+            <p>
+              В авто-режиме система считает прохождения через равновесие в одном направлении.
+              Если авто сбивается — вернитесь в ручной режим.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="card">
+        <div class="hd">
+          <h2>Анимация</h2>
+          <div class="row">
+            <span class="pill"><span>📌</span><b id="modeLabel">Математический</b></span>
+            <span class="pill"><span>🎯</span><b id="curValLabel">—</b></span>
+          </div>
+        </div>
+        <div class="canvasWrap">
+          <div class="canvasMeta">
+            <div class="pill"><span>⚙️</span><b id="paramHint">Меняйте параметры и измеряйте период</b></div>
+            <div class="pill"><span>🧭</span><b id="eqHint">Отмечено равновесие</b></div>
+          </div>
+          <canvas id="mainCanvas" width="900" height="520" aria-label="Анимация маятника"></canvas>
+          <div class="row">
+            <span class="pill"><span>📐</span><b id="ampReadout">Амплитуда: —</b></span>
+            <span class="pill"><span>🧪</span><b id="instReadout">Параметры: —</b></span>
+          </div>
+
+          <details>
+            <summary>Подсказки для открытия (без формул)</summary>
+            <ul>
+              <li><b>Зафиксируй массу</b> и меняй только <b>длину</b> (или жёсткость/ось). Что происходит с периодом?</li>
+              <li><b>Зафиксируй длину</b> и меняй только <b>массу</b>. Меняется ли период?</li>
+              <li>Поменяй амплитуду: <b>малые</b> ↔ <b>большие</b>. Есть ли отличие в периоде?</li>
+              <li>Для пружины: сравни случаи <b>масса больше</b> и <b>жёсткость больше</b>.</li>
+              <li>Для физического: сдвинь ось ближе к <b>центру</b> и ближе к <b>краю</b>. Как меняется период?</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="rightStack">
+        <div class="card">
+          <div class="hd">
+            <h2>Графики</h2>
+            <span class="pill"><span>🔍</span><b id="graphModeLabel">масштаб</b></span>
+          </div>
+          <div class="bd">
+            <div class="graphGrid">
+              <div class="graphHeader">
+                <div class="mini">Смещение/угол от времени (окно 20 с)</div>
+                <div class="zoomBar">
+                  <button class="btn" data-zoom="g1in">Зум +</button>
+                  <button class="btn" data-zoom="g1out">Зум –</button>
+                  <button class="btn" data-zoom="g1reset">Сброс</button>
+                  <input type="range" min="50" max="200" value="100" step="1" id="g1ZoomSlider" title="Масштаб графика" />
+                </div>
+              </div>
+              <canvas id="graph1" width="900" height="260" aria-label="График смещения/угла"></canvas>
+
+              <div class="graphHeader">
+                <div class="mini">Скорость от времени (окно 20 с)</div>
+                <div class="zoomBar">
+                  <button class="btn" data-zoom="g2in">Зум +</button>
+                  <button class="btn" data-zoom="g2out">Зум –</button>
+                  <button class="btn" data-zoom="g2reset">Сброс</button>
+                  <input type="range" min="50" max="200" value="100" step="1" id="g2ZoomSlider" title="Масштаб графика" />
+                </div>
+              </div>
+              <canvas id="graph2" width="900" height="260" aria-label="График скорости"></canvas>
+
+              <div class="graphHeader">
+                <div class="mini">Период vs выбранный параметр (по таблице)</div>
+                <div class="zoomBar">
+                  <button class="btn" data-zoom="g3in">Зум +</button>
+                  <button class="btn" data-zoom="g3out">Зум –</button>
+                  <button class="btn" data-zoom="g3reset">Сброс</button>
+                  <input type="range" min="50" max="200" value="100" step="1" id="g3ZoomSlider" title="Масштаб графика" />
+                </div>
+              </div>
+
+              <div class="row">
+                <div style="flex:1" class="field">
+                  <label>Ось X (для периода)</label>
+                  <select id="periodX">
+                    <option value="auto" selected>Авто (по текущему маятнику)</option>
+                    <option value="math_L">Длина нити (мат.)</option>
+                    <option value="math_m">Масса (мат.)</option>
+                    <option value="spring_k">Жёсткость (пруж.)</option>
+                    <option value="spring_m">Масса (пруж.)</option>
+                    <option value="phy_axis">Положение оси (физ.)</option>
+                    <option value="phy_L">Длина/размер (физ.)</option>
+                  </select>
+                </div>
+                <div style="width:180px" class="field">
+                  <label>Фильтр</label>
+                  <select id="periodFilter">
+                    <option value="current" selected>Текущий маятник</option>
+                    <option value="all">Все данные</option>
+                    <option value="math">Только мат.</option>
+                    <option value="spring">Только пруж.</option>
+                    <option value="physical">Только физ.</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btnbar">
+                <button class="btn primary" id="buildPeriodPlot">Построить график по таблице</button>
+                <button class="btn" id="pauseGraphs">Пауза графиков</button>
+              </div>
+              <canvas id="graph3" width="900" height="260" aria-label="График период-параметр"></canvas>
+
+              <div class="note">
+                Зум графиков: колесо мыши над графиком. На телефоне — pinch (если удобно) или ползунок масштаба.
+                Для закономерности делайте <b>несколько точек</b> и стройте график по таблице.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <h2>Таблица данных</h2>
+            <span class="pill"><span>📚</span><b id="rowsCount">0 строк</b></span>
+          </div>
+          <div class="bd">
+            <div class="btnbar" style="margin-bottom:10px">
+              <button class="btn primary" id="addRowBtn">Добавить строку (из последнего измерения)</button>
+              <button class="btn" id="clearTable">Очистить</button>
+              <button class="btn warn" id="compareRows">Подсветить, что меняли</button>
+              <button class="btn" id="exportJson">Экспорт JSON</button>
+            </div>
+
+            <div class="tableWrap">
+              <table id="dataTable">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Маятник</th>
+                    <th>Параметры</th>
+                    <th>Амплитуда</th>
+                    <th>N</th>
+                    <th>Период</th>
+                    <th>Комментарий</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+
+            <details style="margin-top:10px">
+              <summary>Навигатор по таблице (без формул)</summary>
+              <ul>
+                <li>Делайте серии: <b>меняю один параметр</b>, остальное фиксировано.</li>
+                <li>Сравните две строки: когда период меняется — <b>что именно вы меняли?</b></li>
+                <li>Нужно 4–6 точек, чтобы увидеть устойчивую закономерность.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <h2>Мини-задания (автопроверка)</h2>
+            <span class="pill"><span>✅</span><b id="tasksScore">0/7</b></span>
+          </div>
+          <div class="bd" id="tasks"></div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <h2>Вывод ученика</h2>
+            <span class="pill"><span>🧠</span><b id="conclBadge">пока пусто</b></span>
+          </div>
+          <div class="bd">
+            <div class="field">
+              <label>Сформулируй вывод: от чего зависит период для каждого маятника?</label>
+              <textarea id="conclusion" placeholder="Например: «Для математического период меняется, если менять …; масса …»"></textarea>
+            </div>
+            <div class="btnbar">
+              <button class="btn good" id="checkConclusion">Проверить вывод</button>
+              <button class="btn" id="clearConclusion">Очистить</button>
+            </div>
+            <div class="note" id="conclFeedback" style="margin-top:10px">
+              Подсказка: напишите отдельно про математический, пружинный и физический маятник. Формулы не нужны.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          Сделано для 9 класса. ЦО: колебания и период, экспериментальное измерение периода, анализ факторов влияния.
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * pendulums_discovery_lab.html
+ * -----------------------------------------------------------
+ * Один файл: UI + физика + графики + измерения + таблица + задания.
+ * В интерфейсе НЕТ формул: только числа и смысловые подсказки.
+ * Физические модели используются внутри кода.
+ * Работает на Desktop и iPhone Safari: responsive + touch/pinch.
+ */
+
+/* ===========================
+   0) Утилиты
+=========================== */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp  = (a,b,t) => a + (b-a)*t;
+const rad   = (deg) => deg * Math.PI/180;
+const deg   = (rad) => rad * 180/Math.PI;
+const fmt   = (x, n=2) => (Number.isFinite(x) ? x.toFixed(n) : "—");
+const nowMs = () => performance.now();
+
+/* ===========================
+   1) Канвасы: HiDPI resize
+=========================== */
+function fitCanvas(canvas){
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
+  const pxW = Math.max(2, Math.round(w * dpr));
+  const pxH = Math.max(2, Math.round(h * dpr));
+  if(canvas.width !== pxW || canvas.height !== pxH){
+    canvas.width  = pxW;
+    canvas.height = pxH;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx, w, h, dpr};
+}
+
+/* ===========================
+   2) Состояние симуляции
+=========================== */
+const G = 9.81;
+
+const sim = {
+  mode: "math",
+  running: false,
+  t: 0,
+  timeScale: 1,
+  lastReal: nowMs(),
+  dtMax: 1/30,
+  dtLast: 0,
+  graphsPaused: false,
+  ampMode: "small",
+  viewScale: 1.0,
+  pinch: {active:false, id1:null, id2:null, startDist:0, startScale:1}
+};
+
+// Держим состояния всех трёх маятников, даже если вкладка другая (удобно для сравнения).
+const pend = {
+  math: {
+    L: 1.0,
+    m: 0.5,
+    Adeg: 10,
+    air: 1,
+    theta: rad(10),
+    omega: 0,
+    series: {t:[], y:[], v:[]},
+    _sampleAcc: 0,
+  },
+  spring: {
+    k: 20,
+    m: 0.5,
+    A: 0.08,
+    damp: 0.05,
+    x: 0.08,
+    v: 0,
+    series: {t:[], y:[], v:[]},
+    _sampleAcc: 0,
+  },
+  physical: {
+    type: "rod",
+    L: 1.0,
+    m: 1.0,
+    axisPct: 15,
+    Adeg: 10,
+    damp: 0.03,
+    theta: rad(10),
+    omega: 0,
+    series: {t:[], y:[], v:[]},
+    _sampleAcc: 0,
+    warn: false
+  }
+};
+
+/* ===========================
+   3) Измерение периода
+=========================== */
+const meas = {
+  active: false,
+  mode: "manual",
+  N: 10,
+  t0: null,
+  count: 0,
+  markTimes: [],
+  done: false,
+  Tavg: null,
+  spread: null,
+  autoPrevY: null
+};
+
+function resetMeasurement(){
+  meas.active = false;
+  meas.t0 = null;
+  meas.count = 0;
+  meas.markTimes = [];
+  meas.done = false;
+  meas.Tavg = null;
+  meas.spread = null;
+  meas.autoPrevY = null;
+}
+
+function currentTypeForMeasurement(){
+  // В сравнении измерения относятся к маятнику A
+  if(sim.mode === "compare") return document.getElementById("cmpA").value;
+  return sim.mode;
+}
+
+function currentSignalForMeasurement(){
+  const type = currentTypeForMeasurement();
+  if(type === "math")     return {type, y: deg(pend.math.theta),     v: pend.math.omega};
+  if(type === "spring")   return {type, y: pend.spring.x,           v: pend.spring.v};
+  if(type === "physical") return {type, y: deg(pend.physical.theta), v: pend.physical.omega};
+  return {type:"math", y:0, v:0};
+}
+
+function setMeasStatus(txt){ document.getElementById("measStatus").textContent = txt; }
+
+function updateMeasurementUI(){
+  document.getElementById("measT").textContent = meas.done ? `${fmt(meas.Tavg,3)} с` : "—";
+  if(meas.done && meas.spread){
+    document.getElementById("measSpread").textContent = `${fmt(meas.spread.min,3)}…${fmt(meas.spread.max,3)} с`;
+  }else{
+    document.getElementById("measSpread").textContent = "—";
+  }
+}
+
+function markMeasurement(){
+  if(!meas.active) return;
+  const t = sim.t;
+
+  // Первая отметка — стартовая (задаёт фазу, от которой считаем N периодов)
+  if(meas.t0 === null){
+    meas.t0 = t;
+    meas.markTimes = [t];
+    meas.count = 0;
+    setMeasStatus("старт отмечен");
+    return;
+  }
+
+  meas.markTimes.push(t);
+  meas.count += 1;
+  setMeasStatus(`отмечено: ${meas.count}/${meas.N}`);
+
+  if(meas.count >= meas.N){
+    finishMeasurement();
+  }
+}
+
+function finishMeasurement(){
+  const t0 = meas.t0;
+  const tN = meas.markTimes[meas.markTimes.length-1];
+  const N  = meas.N;
+  const Tavg = (tN - t0) / N;
+
+  const intervals = [];
+  for(let i=1;i<meas.markTimes.length;i++){
+    intervals.push(meas.markTimes[i] - meas.markTimes[i-1]);
+  }
+  let spread = null;
+  if(intervals.length){
+    spread = {min: Math.min(...intervals), max: Math.max(...intervals)};
+  }
+
+  meas.done = true;
+  meas.active = false;
+  meas.Tavg = Tavg;
+  meas.spread = spread;
+
+  setMeasStatus("готово");
+  updateMeasurementUI();
+}
+
+// Авто-режим (вариант B): считаем событие "пересечение равновесия снизу вверх" с направлением.
+// Для угла это просто y=0 (в градусах); для пружины y=0 (смещение).
+function autoMeasurementTick(){
+  if(!meas.active || meas.mode !== "auto") return;
+
+  const sig = currentSignalForMeasurement();
+  const y = sig.y;
+  const v = sig.v;
+
+  if(meas.autoPrevY === null){
+    meas.autoPrevY = y;
+    return;
+  }
+  const prevY = meas.autoPrevY;
+
+  // событие: переход через 0 снизу вверх и "правильное направление"
+  const crossed = (prevY <= 0 && y > 0);
+  const goodDir = (v > 0);
+
+  if(crossed && goodDir){
+    const last = meas.markTimes.length ? meas.markTimes[meas.markTimes.length-1] : -1e9;
+    if(sim.t - last > 0.2){ // антидребезг
+      markMeasurement();
+    }
+  }
+
+  meas.autoPrevY = y;
+}
+
+/* ===========================
+   4) Таблица экспериментов
+=========================== */
+const dataRows = [];
+let rowIdCounter = 1;
+
+function labelForPend(type){
+  return type==="math"?"Математический": type==="spring"?"Пружинный":"Физический";
+}
+
+function paramSummaryForRow(type){
+  if(type === "math"){
+    return {L: pend.math.L, m: pend.math.m, air: pend.math.air};
+  }
+  if(type === "spring"){
+    return {k: pend.spring.k, m: pend.spring.m, damp: pend.spring.damp};
+  }
+  if(type === "physical"){
+    return {body: pend.physical.type, L: pend.physical.L, m: pend.physical.m, axisPct: pend.physical.axisPct, damp: pend.physical.damp};
+  }
+  return {};
+}
+
+function ampSummary(type){
+  if(type === "spring")   return `${fmt(pend.spring.A,3)} м`;
+  if(type === "math")     return `${Math.round(pend.math.Adeg)}°`;
+  if(type === "physical") return `${Math.round(pend.physical.Adeg)}°`;
+  return "—";
+}
+
+// Создаём строку из последнего измерения
+function addRowFromMeasurement(){
+  if(!meas.done || !Number.isFinite(meas.Tavg)) return false;
+
+  const type = currentTypeForMeasurement(); // в сравнении — это A
+  const row = {
+    id: rowIdCounter++,
+    type,
+    params: paramSummaryForRow(type),
+    amp: ampSummary(type),
+    N: meas.N,
+    T: meas.Tavg,
+    spread: meas.spread,
+    note: (document.getElementById("measNote").value || "").trim(),
+    timeSaved: sim.t
+  };
+  dataRows.push(row);
+  renderTable();
+  return true;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function paramPillsForRow(row){
+  const p = row.params;
+  const pills = [];
+
+  if(row.type === "math"){
+    pills.push({k:"L",  text:`L=${fmt(p.L,2)} м`});
+    pills.push({k:"m",  text:`m=${fmt(p.m,2)} кг`});
+    const air = p.air===0 ? "нет" : p.air===1 ? "слабое" : "сильнее";
+    pills.push({k:"air",text:`воздух=${air}`});
+  }else if(row.type === "spring"){
+    pills.push({k:"k",    text:`k=${fmt(p.k,1)} Н/м`});
+    pills.push({k:"m",    text:`m=${fmt(p.m,2)} кг`});
+    pills.push({k:"damp", text:`затух=${fmt(p.damp,2)}`});
+  }else if(row.type === "physical"){
+    pills.push({k:"body",   text:`тело=${p.body==="rod"?"стержень":"пластина"}`});
+    pills.push({k:"L",      text:`L=${fmt(p.L,2)} м`});
+    pills.push({k:"axisPct",text:`ось=${Math.round(p.axisPct)}%`});
+    pills.push({k:"m",      text:`m=${fmt(p.m,2)} кг`});
+    pills.push({k:"damp",   text:`затух=${fmt(p.damp,2)}`});
+  }
+  return pills;
+}
+
+function renderTable(){
+  document.getElementById("rowsCount").textContent = `${dataRows.length} строк`;
+  const tb = document.getElementById("tableBody");
+  tb.innerHTML = "";
+
+  for(const row of dataRows){
+    const tr = document.createElement("tr");
+    tr.dataset.id = row.id;
+
+    const pills = paramPillsForRow(row).map(pp =>
+      `<span class="paramPill" data-id="${row.id}" data-k="${pp.k}">${escapeHtml(pp.text)}</span>`
+    ).join("");
+
+    tr.innerHTML = `
+      <td><input type="checkbox" class="rowSel" data-id="${row.id}" aria-label="выбрать строку"></td>
+      <td><strong>${labelForPend(row.type)}</strong></td>
+      <td>${pills}</td>
+      <td>${row.amp}</td>
+      <td>${row.N}</td>
+      <td><strong>${fmt(row.T,3)} с</strong></td>
+      <td><input type="text" value="${escapeHtml(row.note||"")}" class="rowNote" data-id="${row.id}" /></td>
+    `;
+    tb.appendChild(tr);
+  }
+
+  tb.querySelectorAll(".rowNote").forEach(inp=>{
+    inp.addEventListener("input", ()=>{
+      const id = Number(inp.dataset.id);
+      const r = dataRows.find(x=>x.id===id);
+      if(r) r.note = inp.value;
+    });
+  });
+
+  updateTasksScore();
+}
+
+function compareSelectedRows(){
+  // Сбрасываем подсветку
+  document.querySelectorAll(".paramPill").forEach(s=>s.classList.remove("hl"));
+  document.querySelectorAll("#tableBody tr").forEach(tr=>tr.classList.remove("selrow"));
+
+  const sels = [...document.querySelectorAll(".rowSel:checked")].map(x=>Number(x.dataset.id));
+  if(sels.length !== 2){
+    alert("Выберите ровно 2 строки (галочки слева), затем нажмите «Подсветить, что меняли».");
+    return;
+  }
+  const r1 = dataRows.find(r=>r.id===sels[0]);
+  const r2 = dataRows.find(r=>r.id===sels[1]);
+  if(!r1 || !r2) return;
+
+  sels.forEach(id=>{
+    const tr = document.querySelector(`#tableBody tr[data-id="${id}"]`);
+    if(tr) tr.classList.add("selrow");
+  });
+
+  const p1 = r1.params, p2 = r2.params;
+  const keys = new Set([...Object.keys(p1), ...Object.keys(p2)]);
+  const diff = [];
+  keys.forEach(k=>{
+    if(typeof p1[k] === "number" && typeof p2[k] === "number"){
+      if(Math.abs(p1[k]-p2[k]) > 1e-9) diff.push(k);
+    }else{
+      if(String(p1[k]) !== String(p2[k])) diff.push(k);
+    }
+  });
+
+  // Подсветим именно те "пилюли", которые отличаются
+  for(const k of diff){
+    document.querySelectorAll(`.paramPill[data-id="${r1.id}"][data-k="${k}"], .paramPill[data-id="${r2.id}"][data-k="${k}"]`)
+      .forEach(s=>s.classList.add("hl"));
+  }
+
+  if(diff.length === 0){
+    alert("Параметры одинаковые: попробуйте выбрать строки, где меняли один параметр.");
+  }else if(diff.length === 1){
+    alert("Похоже, вы меняли один параметр: " + diff[0] + " (подсвечено).");
+  }else{
+    alert("Вы изменили несколько параметров: " + diff.join(", ") + " (подсвечено).");
+  }
+}
+
+/* ===========================
+   5) Период vs параметр (по таблице)
+=========================== */
+const graphState = {
+  g1: {zoom:1, pinch:{active:false,id1:null,id2:null,startDist:0,startZoom:1}},
+  g2: {zoom:1, pinch:{active:false,id1:null,id2:null,startDist:0,startZoom:1}},
+  g3: {zoom:1, pinch:{active:false,id1:null,id2:null,startDist:0,startZoom:1}},
+  periodPlot: {built:false, points:[]}
+};
+
+function buildPeriodPoints(){
+  const xChoice = document.getElementById("periodX").value;
+  const filter  = document.getElementById("periodFilter").value;
+  graphState.periodPlot.points = [];
+  graphState.periodPlot.built = false;
+
+  let xKey = xChoice;
+  if(xKey === "auto"){
+    const cur = (sim.mode==="compare") ? document.getElementById("cmpA").value : sim.mode;
+    if(cur === "math") xKey = "math_L";
+    else if(cur === "spring") xKey = "spring_k";
+    else xKey = "phy_axis";
+  }
+
+  function acceptRow(r){
+    if(!Number.isFinite(r.T)) return false;
+    if(filter === "all") return true;
+    if(filter === "current") return r.type === currentTypeForMeasurement();
+    return r.type === filter;
+  }
+
+  for(const r of dataRows){
+    if(!acceptRow(r)) continue;
+
+    let xVal = null;
+    if(xKey === "math_L"   && r.type === "math")     xVal = r.params.L;
+    if(xKey === "math_m"   && r.type === "math")     xVal = r.params.m;
+    if(xKey === "spring_k" && r.type === "spring")   xVal = r.params.k;
+    if(xKey === "spring_m" && r.type === "spring")   xVal = r.params.m;
+    if(xKey === "phy_axis" && r.type === "physical") xVal = r.params.axisPct;
+    if(xKey === "phy_L"    && r.type === "physical") xVal = r.params.L;
+
+    if(xVal === null) continue;
+    graphState.periodPlot.points.push({x:xVal, T:r.T, type:r.type, label:`#${r.id}`});
+  }
+
+  graphState.periodPlot.points.sort((a,b)=>a.x-b.x);
+  graphState.periodPlot.built = true;
+  updateTasksScore();
+}
+
+/* ===========================
+   6) Физика (внутри кода)
+=========================== */
+function airToDamping(airLevel){
+  if(airLevel === 0) return 0.0;
+  if(airLevel === 1) return 0.03;
+  return 0.08;
+}
+
+// Математический: нелинейная модель (для эффекта больших амплитуд)
+function stepMath(dt){
+  const p = pend.math;
+  const beta = airToDamping(p.air);
+  const L = Math.max(0.05, p.L);
+
+  const acc = -(G/L)*Math.sin(p.theta) - 2*beta*p.omega;
+
+  p.omega += acc*dt;
+  p.theta += p.omega*dt;
+
+  p.theta = clamp(p.theta, -rad(85), rad(85));
+
+  const v = L * p.omega; // м/с
+  sampleSeries(p, dt, sim.t, deg(p.theta), v);
+}
+
+// Пружинный: x'' + ... + (k/m)*x = 0
+function stepSpring(dt){
+  const p = pend.spring;
+  const m = Math.max(0.02, p.m);
+  const k = Math.max(0.1, p.k);
+  const beta = 0.5 * p.damp;
+
+  const acc = -(k/m)*p.x - 2*beta*p.v;
+  p.v += acc*dt;
+  p.x += p.v*dt;
+
+  const lim = 0.35;
+  if(Math.abs(p.x) > lim){
+    p.x = clamp(p.x, -lim, lim);
+    p.v *= -0.2;
+  }
+  sampleSeries(p, dt, sim.t, p.x, p.v);
+}
+
+function physicalGeometry(){
+  const p = pend.physical;
+  const L = Math.max(0.05, p.L);
+  const a = clamp(p.axisPct/100, 0, 1) * L;
+  const d = Math.abs(L/2 - a);
+  const m = Math.max(0.02, p.m);
+  const W = 0.3 * L;
+
+  const Icm = (p.type === "rod") ? (m*L*L/12) : (m*(L*L + W*W)/12);
+  const Ip  = Icm + m*d*d;
+
+  p.warn = (d < 0.03*L);
+  const dEff = Math.max(d, 0.01*L);
+
+  return {L,a,d,dEff,m,Icm,Ip};
+}
+
+function stepPhysical(dt){
+  const p = pend.physical;
+  const geom = physicalGeometry();
+  const beta = 0.6 * p.damp;
+
+  const acc = -(geom.m*G*geom.dEff/geom.Ip)*Math.sin(p.theta) - 2*beta*p.omega;
+
+  p.omega += acc*dt;
+  p.theta += p.omega*dt;
+
+  p.theta = clamp(p.theta, -rad(85), rad(85));
+
+  const v = geom.dEff * p.omega; // м/с
+  sampleSeries(p, dt, sim.t, deg(p.theta), v);
+}
+
+// Запись точек для графиков (не слишком часто, чтобы не тормозить)
+function sampleSeries(pObj, dt, t, y, v){
+  pObj._sampleAcc += dt;
+  if(pObj._sampleAcc < 0.02) return;
+  pObj._sampleAcc = 0;
+
+  pObj.series.t.push(t);
+  pObj.series.y.push(y);
+  pObj.series.v.push(v);
+
+  const maxN = 1600; // ~ 20–25 секунд
+  if(pObj.series.t.length > maxN){
+    const cut = pObj.series.t.length - maxN;
+    pObj.series.t.splice(0, cut);
+    pObj.series.y.splice(0, cut);
+    pObj.series.v.splice(0, cut);
+  }
+}
+
+/* ===========================
+   7) Рендер анимации (Canvas)
+=========================== */
+const mainCanvas = document.getElementById("mainCanvas");
+
+function roundedRect(ctx,x,y,w,h,r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);
+  ctx.arcTo(x+w,y,x+w,y+h,rr);
+  ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr);
+  ctx.arcTo(x,y,x+w,y,rr);
+  ctx.closePath();
+}
+
+function powerColor(x, scale){
+  const t = clamp(x/scale, 0, 1);
+  const r = Math.round(lerp(70, 255, t));
+  const g = Math.round(lerp(120, 160, t));
+  const b = Math.round(lerp(255, 70, t));
+  return {fill:`rgba(${r},${g},${b},0.22)`, stroke:`rgba(${r},${g},${b},0.85)`};
+}
+
+function drawArrow(ctx, x1,y1,x2,y2, color="#2b6cff"){
+  const dx=x2-x1, dy=y2-y1;
+  const a=Math.atan2(dy,dx);
+  const head=10;
+  ctx.save();
+  ctx.strokeStyle=color; ctx.fillStyle=color;
+  ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-head*Math.cos(a-Math.PI/7), y2-head*Math.sin(a-Math.PI/7));
+  ctx.lineTo(x2-head*Math.cos(a+Math.PI/7), y2-head*Math.sin(a+Math.PI/7));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawMain(){
+  const {ctx, w, h} = fitCanvas(mainCanvas);
+
+  // background grid
+  ctx.clearRect(0,0,w,h);
+  ctx.save();
+  ctx.globalAlpha = 0.20;
+  ctx.strokeStyle = "#dfe6f5";
+  const step = 40;
+  for(let x=0;x<=w;x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y=0;y<=h;y+=step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.restore();
+
+  // view scale
+  ctx.save();
+  ctx.translate(w/2, h/2);
+  ctx.scale(sim.viewScale, sim.viewScale);
+  ctx.translate(-w/2, -h/2);
+
+  if(sim.mode === "math") drawMath(ctx,w,h);
+  else if(sim.mode === "spring") drawSpring(ctx,w,h);
+  else if(sim.mode === "physical") drawPhysical(ctx,w,h);
+  else drawCompare(ctx,w,h);
+
+  ctx.restore();
+}
+
+function drawMath(ctx,w,h){
+  const p = pend.math;
+  const cx=w*0.5, top=h*0.18;
+  const Lpx=p.L*220;
+  const th=p.theta;
+
+  const x=cx + Lpx*Math.sin(th);
+  const y=top + Lpx*Math.cos(th);
+
+  // equilibrium
+  ctx.save();
+  ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx, top-10); ctx.lineTo(cx, top+Lpx+20); ctx.stroke();
+  ctx.restore();
+
+  // string
+  ctx.save();
+  ctx.strokeStyle="#2a2f3a"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(cx,top); ctx.lineTo(x,y); ctx.stroke();
+  ctx.restore();
+
+  // pivot
+  ctx.save();
+  ctx.fillStyle="#2a2f3a";
+  ctx.beginPath(); ctx.arc(cx,top,6,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // bob
+  const col = powerColor(Math.abs(p.omega)*p.L, 1.8);
+  ctx.save();
+  ctx.fillStyle=col.fill; ctx.strokeStyle=col.stroke; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // trail arc
+  ctx.save();
+  ctx.globalAlpha=0.18;
+  ctx.strokeStyle="#2b6cff"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.arc(cx,top,Lpx,Math.PI/2-0.85,Math.PI/2+0.85); ctx.stroke();
+  ctx.restore();
+
+  // readout
+  drawArrow(ctx, cx, y, x, y, "#2b6cff");
+  ctx.save();
+  ctx.fillStyle="#18202a";
+  ctx.font="950 14px system-ui";
+  ctx.fillText(`угол: ${fmt(deg(th),1)}°`, x+14, y-10);
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle="#5b6777";
+  ctx.font="900 13px system-ui";
+  ctx.fillText("Равновесие — вертикаль", 16, 24);
+  ctx.restore();
+}
+
+function drawSpring(ctx,w,h){
+  const p=pend.spring;
+  const cx=w*0.5, top=h*0.12;
+  const eqY=h*0.55;
+  const scale=520;
+  const y=eqY + p.x*scale;
+
+  // equilibrium
+  ctx.save();
+  ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx-220,eqY); ctx.lineTo(cx+220,eqY); ctx.stroke();
+  ctx.restore();
+
+  // ceiling
+  ctx.save(); ctx.fillStyle="#2a2f3a";
+  ctx.fillRect(cx-140, top-10, 280, 18);
+  ctx.restore();
+
+  // spring zigzag
+  const coils=14;
+  const springTop=top+8;
+  const springBot=y-28;
+  const len=Math.max(40, springBot-springTop);
+  const dx=26;
+  ctx.save();
+  ctx.strokeStyle="#2a2f3a"; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(cx,springTop);
+  for(let i=1;i<=coils;i++){
+    const t=i/coils;
+    const yy=springTop + t*len;
+    const xx=cx + (i%2===0 ? -dx : dx);
+    ctx.lineTo(xx,yy);
+  }
+  ctx.lineTo(cx, springTop+len);
+  ctx.stroke();
+  ctx.restore();
+
+  // mass
+  const col=powerColor(Math.abs(p.v), 1.5);
+  ctx.save();
+  ctx.fillStyle=col.fill; ctx.strokeStyle=col.stroke; ctx.lineWidth=3;
+  roundedRect(ctx, cx-45, y-28, 90, 56, 12);
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // readout
+  drawArrow(ctx, cx+80, eqY, cx+80, y, "#2b6cff");
+  ctx.save();
+  ctx.fillStyle="#18202a";
+  ctx.font="950 14px system-ui";
+  ctx.fillText(`смещение: ${fmt(p.x,3)} м`, cx+92, (eqY+y)/2);
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle="#5b6777";
+  ctx.font="900 13px system-ui";
+  ctx.fillText("Равновесие — горизонтальная линия", 16, 24);
+  ctx.restore();
+}
+
+function drawPhysical(ctx,w,h){
+  const p=pend.physical;
+  const geom=physicalGeometry();
+  const cx=w*0.5, cy=h*0.52;
+  const Lpx=geom.L*260;
+  const th=p.theta;
+
+  // equilibrium vertical
+  ctx.save();
+  ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx,cy-240); ctx.lineTo(cx,cy+240); ctx.stroke();
+  ctx.restore();
+
+  const pivotOffset=(geom.a-geom.L/2)*260;
+  const bodyHalf=Lpx/2;
+
+  // body rotated around pivot
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(th);
+  ctx.translate(-pivotOffset,0);
+
+  ctx.save();
+  ctx.lineWidth=4;
+  ctx.strokeStyle="#2a2f3a";
+  ctx.fillStyle="#e9eefb";
+  if(p.type==="rod"){
+    roundedRect(ctx, -bodyHalf, -14, Lpx, 28, 12);
+  }else{
+    const Wpx=0.3*geom.L*260;
+    roundedRect(ctx, -bodyHalf, -Wpx/2, Lpx, Wpx, 12);
+  }
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // center of mass
+  ctx.save();
+  ctx.fillStyle="#00a36c";
+  ctx.beginPath(); ctx.arc(0,0,6,0,Math.PI*2); ctx.fill();
+  ctx.font="950 12px system-ui";
+  ctx.fillText("ЦМ", 10, -10);
+  ctx.restore();
+
+  ctx.restore();
+
+  // pivot point (not rotated)
+  ctx.save();
+  ctx.fillStyle="#2a2f3a";
+  ctx.beginPath(); ctx.arc(cx,cy,7,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // angle arrow + readout
+  const arrowLen=120;
+  const ax2=cx + arrowLen*Math.sin(th);
+  const ay2=cy - arrowLen*Math.cos(th);
+  drawArrow(ctx, cx,cy, ax2,ay2, "#2b6cff");
+  ctx.save();
+  ctx.fillStyle="#18202a";
+  ctx.font="950 14px system-ui";
+  ctx.fillText(`угол: ${fmt(deg(th),1)}°`, ax2+10, ay2);
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle="#5b6777";
+  ctx.font="900 13px system-ui";
+  ctx.fillText("Ось — чёрная точка, центр масс — зелёная", 16, 24);
+  ctx.restore();
+}
+
+function drawPendInArea(ctx, type, x0, y0, w, h, accent){
+  ctx.save(); ctx.translate(x0,y0);
+
+  // frame
+  ctx.save();
+  ctx.strokeStyle="#e3e7ef"; ctx.lineWidth=2;
+  roundedRect(ctx, 10, 40, w-20, h-55, 14);
+  ctx.stroke();
+  ctx.restore();
+
+  const padL=20, padT=50, padW=w-40, padH=h-80;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(padL,padT,padW,padH); ctx.clip();
+  ctx.translate(padL,padT);
+  ctx.scale(padW/900, padH/520);
+
+  if(type==="math"){
+    const p=pend.math;
+    const cx=450, top=120;
+    const Lpx=p.L*200;
+    const th=p.theta;
+    const x=cx + Lpx*Math.sin(th);
+    const y=top + Lpx*Math.cos(th);
+
+    ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx, top-10); ctx.lineTo(cx, top+Lpx+20); ctx.stroke();
+
+    ctx.strokeStyle="#2a2f3a"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx,top); ctx.lineTo(x,y); ctx.stroke();
+
+    ctx.fillStyle="#2a2f3a";
+    ctx.beginPath(); ctx.arc(cx,top,5,0,Math.PI*2); ctx.fill();
+
+    ctx.fillStyle="rgba(43,108,255,0.18)";
+    ctx.strokeStyle=accent; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(x,y,18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  }else if(type==="spring"){
+    const p=pend.spring;
+    const cx=450, top=70, eqY=300, scale=480;
+    const y=eqY + p.x*scale;
+
+    ctx.fillStyle="#2a2f3a"; ctx.fillRect(cx-120, top, 240, 14);
+
+    ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx-220, eqY); ctx.lineTo(cx+220, eqY); ctx.stroke();
+
+    const coils=12;
+    const springTop=top+14;
+    const springBot=y-25;
+    const len=Math.max(40, springBot-springTop);
+    const dx=22;
+
+    ctx.strokeStyle="#2a2f3a"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx,springTop);
+    for(let i=1;i<=coils;i++){
+      const tt=i/coils;
+      const yy=springTop+tt*len;
+      const xx=cx+(i%2===0?-dx:dx);
+      ctx.lineTo(xx,yy);
+    }
+    ctx.lineTo(cx, springTop+len);
+    ctx.stroke();
+
+    ctx.fillStyle="rgba(0,163,108,0.18)";
+    ctx.strokeStyle=accent; ctx.lineWidth=3;
+    roundedRect(ctx, cx-36, y-25, 72, 50, 10);
+    ctx.fill(); ctx.stroke();
+  }else{
+    const p=pend.physical;
+    const geom=physicalGeometry();
+    const cx=450, cy=290;
+    const Lpx=geom.L*230;
+    const th=p.theta;
+
+    ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx, cy-220); ctx.lineTo(cx, cy+220); ctx.stroke();
+
+    const pivotOffset=(geom.a-geom.L/2)*230;
+    const bodyHalf=Lpx/2;
+
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(th);
+    ctx.translate(-pivotOffset,0);
+
+    ctx.fillStyle="rgba(0,163,108,0.10)";
+    ctx.strokeStyle="#2a2f3a"; ctx.lineWidth=4;
+    roundedRect(ctx, -bodyHalf, -12, Lpx, 24, 10);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle=accent;
+    ctx.beginPath(); ctx.arc(0,0,5,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle="#2a2f3a";
+    ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2); ctx.fill();
+  }
+
+  ctx.restore(); // local mapping
+  ctx.restore();
+}
+
+function drawCompare(ctx,w,h){
+  const A=document.getElementById("cmpA").value;
+  const B=document.getElementById("cmpB").value;
+  const mid=w/2;
+
+  ctx.save();
+  ctx.fillStyle="rgba(43,108,255,0.04)";
+  ctx.fillRect(0,0,mid,h);
+  ctx.fillStyle="rgba(0,163,108,0.04)";
+  ctx.fillRect(mid,0,mid,h);
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle="#123b9e";
+  ctx.font="950 14px system-ui";
+  ctx.fillText("Маятник A: " + labelForPend(A), 16, 24);
+  ctx.fillStyle="#0a5d43";
+  ctx.fillText("Маятник B: " + labelForPend(B), mid+16, 24);
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0,0,mid,h); ctx.clip();
+  drawPendInArea(ctx, A, 0,0,mid,h, "rgba(43,108,255,0.95)");
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(mid,0,mid,h); ctx.clip();
+  drawPendInArea(ctx, B, mid,0,mid,h, "rgba(0,163,108,0.95)");
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle="#dfe6f5"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(mid,0); ctx.lineTo(mid,h); ctx.stroke();
+  ctx.restore();
+}
+
+/* ===========================
+   8) Графики
+=========================== */
+const graph1=document.getElementById("graph1");
+const graph2=document.getElementById("graph2");
+const graph3=document.getElementById("graph3");
+
+function drawAxes(ctx,w,h,xLabel,yLabel){
+  ctx.save();
+  ctx.strokeStyle="#cfd6e6"; ctx.lineWidth=2;
+  roundedRect(ctx, 8,8,w-16,h-16,12);
+  ctx.stroke();
+
+  ctx.strokeStyle="#e3e7ef"; ctx.lineWidth=1;
+  for(let i=1;i<=4;i++){
+    const y=8+i*(h-16)/5;
+    ctx.beginPath(); ctx.moveTo(14,y); ctx.lineTo(w-14,y); ctx.stroke();
+  }
+  for(let i=1;i<=5;i++){
+    const x=8+i*(w-16)/6;
+    ctx.beginPath(); ctx.moveTo(x,14); ctx.lineTo(x,h-14); ctx.stroke();
+  }
+
+  ctx.fillStyle="#5b6777";
+  ctx.font="950 12px system-ui";
+  ctx.fillText(xLabel, w-160, h-10);
+  ctx.save();
+  ctx.translate(12, 22);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText(yLabel, 0, 0);
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawTimeSeries(canvas, which){
+  const {ctx,w,h}=fitCanvas(canvas);
+  ctx.clearRect(0,0,w,h);
+
+  const zoom = graphState[which].zoom;
+  const mode = sim.mode;
+
+  const yLabel = (which==="g1")
+    ? (mode==="spring" ? "смещение, м" : "угол, °")
+    : "скорость, м/с";
+
+  drawAxes(ctx,w,h,"время, с", yLabel);
+
+  const pad=26, x0=pad, y0=pad, ww=w-2*pad, hh=h-2*pad;
+  const windowSec=20;
+
+  function plot(type,color,valueKey, legendY){
+    const s=pend[type].series;
+    if(s.t.length<2) return;
+
+    const tMax=sim.t;
+    const tMin=Math.max(0, tMax-windowSec);
+
+    let minY=Infinity, maxY=-Infinity;
+    for(let i=0;i<s.t.length;i++){
+      const tt=s.t[i];
+      if(tt<tMin||tt>tMax) continue;
+      const yy=(valueKey==="y")?s.y[i]:s.v[i];
+      minY=Math.min(minY,yy);
+      maxY=Math.max(maxY,yy);
+    }
+    if(!Number.isFinite(minY)||!Number.isFinite(maxY)) return;
+
+    const mid=0.5*(minY+maxY);
+    const half=(0.5*(maxY-minY))||1e-6;
+    const halfZ=half/zoom;
+    minY = mid - halfZ*1.15;
+    maxY = mid + halfZ*1.15;
+
+    ctx.save();
+    ctx.strokeStyle=color; ctx.lineWidth=2.6;
+    ctx.beginPath();
+    let started=false;
+    for(let i=0;i<s.t.length;i++){
+      const tt=s.t[i];
+      if(tt<tMin||tt>tMax) continue;
+      const yy=(valueKey==="y")?s.y[i]:s.v[i];
+      const x=x0+(tt-tMin)/(tMax-tMin)*ww;
+      const y=y0+(1-(yy-minY)/(maxY-minY))*hh;
+      if(!started){ctx.moveTo(x,y); started=true;} else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle=color;
+    ctx.font="950 12px system-ui";
+    ctx.fillText(labelForPend(type), x0+8, y0+16+legendY);
+    ctx.restore();
+  }
+
+  if(mode==="compare"){
+    const A=document.getElementById("cmpA").value;
+    const B=document.getElementById("cmpB").value;
+    plot(A,"rgba(43,108,255,0.95)", which==="g1"?"y":"v", 0);
+    plot(B,"rgba(0,163,108,0.95)", which==="g1"?"y":"v", 16);
+  }else{
+    plot(mode,"rgba(43,108,255,0.95)", which==="g1"?"y":"v", 0);
+  }
+
+  ctx.save();
+  ctx.strokeStyle="rgba(24,32,42,0.14)"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(w-26,20); ctx.lineTo(w-26,h-20); ctx.stroke();
+  ctx.restore();
+}
+
+function drawPeriodPlot(){
+  const {ctx,w,h}=fitCanvas(graph3);
+  ctx.clearRect(0,0,w,h);
+
+  drawAxes(ctx,w,h,"параметр (выбор)","период, с");
+
+  const pts=graphState.periodPlot.points;
+  const pad=26, x0=pad, y0=pad, ww=w-2*pad, hh=h-2*pad;
+  const zoom=graphState.g3.zoom;
+
+  if(!pts || pts.length===0){
+    ctx.save();
+    ctx.fillStyle="#5b6777";
+    ctx.font="950 13px system-ui";
+    ctx.fillText("Нет точек: сделайте измерения и нажмите «Построить график по таблице».", x0, y0+18);
+    ctx.restore();
+    return;
+  }
+
+  let minX=Infinity,maxX=-Infinity,minT=Infinity,maxT=-Infinity;
+  for(const p of pts){
+    minX=Math.min(minX,p.x); maxX=Math.max(maxX,p.x);
+    minT=Math.min(minT,p.T); maxT=Math.max(maxT,p.T);
+  }
+  if(minX===maxX){minX-=1; maxX+=1;}
+  if(minT===maxT){minT-=0.2; maxT+=0.2;}
+
+  const midT=0.5*(minT+maxT);
+  const halfT=(0.5*(maxT-minT))/zoom;
+  minT = midT - halfT*1.25;
+  maxT = midT + halfT*1.25;
+
+  // y ticks
+  ctx.save();
+  ctx.fillStyle="#5b6777";
+  ctx.font="950 12px system-ui";
+  for(let i=0;i<=4;i++){
+    const tt=lerp(maxT,minT,i/4);
+    const yy=y0+i/4*hh;
+    ctx.fillText(fmt(tt,2), x0+4, yy+4);
+  }
+  ctx.restore();
+
+  for(const p of pts){
+    const xx=x0+(p.x-minX)/(maxX-minX)*ww;
+    const yy=y0+(1-(p.T-minT)/(maxT-minT))*hh;
+    const color = p.type==="math" ? "rgba(43,108,255,0.95)" :
+                  p.type==="spring" ? "rgba(0,163,108,0.95)" :
+                                      "rgba(255,176,32,0.95)";
+    ctx.save();
+    ctx.fillStyle=color;
+    ctx.strokeStyle="rgba(24,32,42,0.12)";
+    ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(xx,yy,5.5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.fillStyle="#5b6777";
+  ctx.font="950 12px system-ui";
+  ctx.fillText(`x: ${fmt(minX,2)} … ${fmt(maxX,2)}`, x0, h-10);
+  ctx.restore();
+}
+
+/* ===========================
+   9) Touch/pinch + wheel zoom
+=========================== */
+const pointerCache = new Map();
+document.addEventListener("pointermove", (e)=>{ pointerCache.set(e.pointerId, {x:e.clientX,y:e.clientY}); }, {passive:true});
+document.addEventListener("pointerup", (e)=> pointerCache.delete(e.pointerId), {passive:true});
+document.addEventListener("pointercancel", (e)=> pointerCache.delete(e.pointerId), {passive:true});
+function getPointerPos(pid){ return pointerCache.get(pid) || null; }
+
+function setZoom(which,z){
+  z=clamp(z,0.5,4);
+  graphState[which].zoom=z;
+  if(which==="g1") document.getElementById("g1ZoomSlider").value=Math.round(z*100);
+  if(which==="g2") document.getElementById("g2ZoomSlider").value=Math.round(z*100);
+  if(which==="g3") document.getElementById("g3ZoomSlider").value=Math.round(z*100);
+}
+
+function attachWheelZoom(canvas, which){
+  canvas.addEventListener("wheel", (e)=>{
+    e.preventDefault();
+    const delta = Math.sign(e.deltaY);
+    const factor = delta>0 ? 1/1.12 : 1.12;
+    setZoom(which, graphState[which].zoom*factor);
+  }, {passive:false});
+}
+
+function attachPinchZoom(canvas, which){
+  const g = graphState[which];
+  canvas.addEventListener("pointerdown", (e)=>{
+    canvas.setPointerCapture(e.pointerId);
+    if(!g.pinch.active){
+      g.pinch.active=true; g.pinch.id1=e.pointerId; g.pinch.id2=null; g.pinch.startDist=0; g.pinch.startZoom=g.zoom;
+    }else if(g.pinch.id2===null && e.pointerId!==g.pinch.id1){
+      g.pinch.id2=e.pointerId; g.pinch.startDist=0; g.pinch.startZoom=g.zoom;
+    }
+  });
+  canvas.addEventListener("pointermove", (e)=>{
+    if(!g.pinch.active || g.pinch.id2===null) return;
+    if(e.pointerId!==g.pinch.id1 && e.pointerId!==g.pinch.id2) return;
+    const p1=getPointerPos(g.pinch.id1), p2=getPointerPos(g.pinch.id2);
+    if(!p1||!p2) return;
+    const dist=Math.hypot(p2.x-p1.x, p2.y-p1.y);
+    if(g.pinch.startDist===0){ g.pinch.startDist=dist; g.pinch.startZoom=g.zoom; return; }
+    const ratio=dist/g.pinch.startDist;
+    setZoom(which, g.pinch.startZoom*ratio);
+  });
+  canvas.addEventListener("pointerup", (e)=>{
+    if(e.pointerId===g.pinch.id1) g.pinch.id1=g.pinch.id2, g.pinch.id2=null;
+    else if(e.pointerId===g.pinch.id2) g.pinch.id2=null;
+    if(g.pinch.id1===null && g.pinch.id2===null){ g.pinch.active=false; g.pinch.startDist=0; }
+  });
+  canvas.addEventListener("pointercancel", ()=>{ g.pinch.active=false; g.pinch.id1=null; g.pinch.id2=null; g.pinch.startDist=0; });
+}
+
+function setViewScale(s){
+  sim.viewScale = clamp(s,0.5,2.0);
+  document.getElementById("viewScale").value = Math.round(sim.viewScale*100);
+}
+
+function attachPinchView(canvas){
+  canvas.addEventListener("pointerdown",(e)=>{
+    canvas.setPointerCapture(e.pointerId);
+    if(!sim.pinch.active){
+      sim.pinch.active=true; sim.pinch.id1=e.pointerId; sim.pinch.id2=null; sim.pinch.startDist=0; sim.pinch.startScale=sim.viewScale;
+    }else if(sim.pinch.id2===null && e.pointerId!==sim.pinch.id1){
+      sim.pinch.id2=e.pointerId; sim.pinch.startDist=0; sim.pinch.startScale=sim.viewScale;
+    }
+  });
+  canvas.addEventListener("pointermove",(e)=>{
+    if(!sim.pinch.active || sim.pinch.id2===null) return;
+    if(e.pointerId!==sim.pinch.id1 && e.pointerId!==sim.pinch.id2) return;
+    const p1=getPointerPos(sim.pinch.id1), p2=getPointerPos(sim.pinch.id2);
+    if(!p1||!p2) return;
+    const dist=Math.hypot(p2.x-p1.x, p2.y-p1.y);
+    if(sim.pinch.startDist===0){ sim.pinch.startDist=dist; sim.pinch.startScale=sim.viewScale; return; }
+    const ratio=dist/sim.pinch.startDist;
+    setViewScale(sim.pinch.startScale*ratio);
+  });
+  canvas.addEventListener("pointerup",(e)=>{
+    if(e.pointerId===sim.pinch.id1) sim.pinch.id1=sim.pinch.id2, sim.pinch.id2=null;
+    else if(e.pointerId===sim.pinch.id2) sim.pinch.id2=null;
+    if(sim.pinch.id1===null && sim.pinch.id2===null){ sim.pinch.active=false; sim.pinch.startDist=0; }
+  });
+  canvas.addEventListener("pointercancel",()=>{ sim.pinch.active=false; sim.pinch.id1=null; sim.pinch.id2=null; sim.pinch.startDist=0; });
+
+  // iOS: не даём странице скроллиться во время жестов на canvas
+  canvas.addEventListener("touchstart",(e)=>e.preventDefault(),{passive:false});
+  canvas.addEventListener("touchmove",(e)=>e.preventDefault(),{passive:false});
+}
+
+/* ===========================
+   10) Мини-задания
+=========================== */
+const tasks = [
+  {id:"t1", title:"Понимание 1", text:"Какой маятник: «груз на нити качается туда-сюда»?", type:"mc",
+   options:[{k:"math",t:"Математический"},{k:"spring",t:"Пружинный"},{k:"physical",t:"Физический"}], correct:"math"},
+  {id:"t2", title:"Понимание 2", text:"Какой маятник: «груз на пружине колеблется вверх-вниз»?", type:"mc",
+   options:[{k:"math",t:"Математический"},{k:"spring",t:"Пружинный"},{k:"physical",t:"Физический"}], correct:"spring"},
+  {id:"t3", title:"Применение 1", text:"Сделай измерение математического маятника при длине около 1.00 м (малые колебания) и сохрани в таблицу.", type:"auto"},
+  {id:"t4", title:"Применение 2", text:"Сделай измерение пружинного маятника: m≈0.50 кг, k≈20 Н/м. Сохрани в таблицу.", type:"auto"},
+  {id:"t5", title:"Анализ", text:"Что будет с периодом математического маятника, если увеличить только длину (массу не менять)? Напиши кратко.", type:"text", keywords:["увелич","длин","период"]},
+  {id:"t6", title:"Эксперимент", text:"Собери ≥5 измерений для одного маятника (меняй один параметр) и построй график «Период vs параметр».", type:"auto2"},
+  {id:"t7", title:"Понимание 3", text:"Если у физического маятника ось ближе к центру масс, период обычно…", type:"mc",
+   options:[{k:"bigger",t:"становится больше"},{k:"same",t:"почти не меняется"},{k:"smaller",t:"становится меньше"}], correct:"bigger"},
+];
+const taskState = {};
+
+function renderTasks(){
+  const box = document.getElementById("tasks");
+  box.innerHTML = "";
+  for(const t of tasks){
+    const div=document.createElement("div");
+    div.className="task";
+    div.id="task_"+t.id;
+    const st = taskState[t.id] || {done:false, ok:false, msg:""};
+
+    let inner = `<h3>${t.title} <span class="badge ${st.done ? (st.ok?"ok":"bad"):""}">${st.done ? (st.ok?"верно":"проверь"):""}</span></h3><p>${t.text}</p>`;
+
+    if(t.type==="mc"){
+      inner += `<div class="answer">` +
+        t.options.map(o=>`<label class="pill" style="cursor:pointer">
+          <input type="radio" name="${t.id}" value="${o.k}" style="transform:scale(1.1); margin-right:8px">
+          <b>${o.t}</b></label>`).join("") +
+        `</div><div class="btnbar" style="margin-top:8px"><button class="btn good" data-check="${t.id}">Проверить</button></div>`;
+    }else if(t.type==="text"){
+      inner += `<div class="answer">
+        <input type="text" id="ans_${t.id}" placeholder="Ответ..." />
+        <button class="btn good" data-check="${t.id}">Проверить</button>
+      </div>`;
+    }else{
+      inner += `<div class="btnbar"><button class="btn good" data-check="${t.id}">Проверить</button></div>`;
+    }
+
+    inner += `<div class="muted" style="font-weight:900; font-size:12px; margin-top:8px" id="msg_${t.id}">${escapeHtml(st.msg||"")}</div>`;
+    div.innerHTML = inner;
+    box.appendChild(div);
+  }
+
+  box.querySelectorAll("[data-check]").forEach(btn=>{
+    btn.addEventListener("click", ()=>checkTask(btn.dataset.check));
+  });
+}
+
+function checkTask(id){
+  const t = tasks.find(x=>x.id===id);
+  if(!t) return;
+
+  let ok=false, msg="";
+  if(t.type==="mc"){
+    const sel=document.querySelector(`input[name="${id}"]:checked`);
+    if(!sel){ ok=false; msg="Выбери вариант."; }
+    else { ok = (sel.value===t.correct); msg = ok?"Верно ✅":"Пока нет. Подумай ещё."; }
+  }else if(t.type==="text"){
+    const v=(document.getElementById("ans_"+id).value||"").toLowerCase();
+    ok = t.keywords.every(k=>v.includes(k));
+    msg = ok ? "Звучит верно ✅" : "Добавь: что меняешь (длина) и как реагирует период.";
+  }else if(t.type==="auto"){
+    if(id==="t3"){
+      ok = dataRows.some(r=>r.type==="math" && Math.abs(r.params.L-1.0)<0.08);
+      msg = ok ? "Есть строка мат. маятника около 1.00 м ✅" : "Не вижу строки: сделай измерение мат. маятника при L≈1.00 м и сохрани.";
+    }else if(id==="t4"){
+      ok = dataRows.some(r=>r.type==="spring" && Math.abs(r.params.m-0.50)<0.08 && Math.abs(r.params.k-20)<2.5);
+      msg = ok ? "Есть строка пружинного (m≈0.50 кг, k≈20 Н/м) ✅" : "Не вижу строки: измерь пружинный при m≈0.50 кг и k≈20 Н/м, сохрани.";
+    }
+  }else if(t.type==="auto2"){
+    const cur = currentTypeForMeasurement();
+    const rows = dataRows.filter(r=>r.type===cur);
+    ok = rows.length>=5 && graphState.periodPlot.built && graphState.periodPlot.points.length>=5;
+    msg = ok ? "Отлично: ≥5 измерений и график построен ✅" : "Нужно ≥5 измерений одного маятника и нажать «Построить график по таблице».";
+  }
+
+  taskState[id]={done:true, ok, msg};
+  document.getElementById("msg_"+id).textContent = msg;
+
+  const badge=document.querySelector(`#task_${id} .badge`);
+  badge.classList.remove("ok","bad");
+  badge.classList.add(ok?"ok":"bad");
+  badge.textContent = ok?"верно":"проверь";
+
+  updateTasksScore();
+}
+
+function updateTasksScore(){
+  let ok=0;
+  for(const t of tasks){
+    if(taskState[t.id]?.done && taskState[t.id].ok) ok++;
+  }
+  document.getElementById("tasksScore").textContent = `${ok}/${tasks.length}`;
+}
+
+/* ===========================
+   11) Вывод ученика: мягкая проверка
+=========================== */
+function checkConclusion(){
+  const text=(document.getElementById("conclusion").value||"").toLowerCase();
+  const need = {
+    math: ["длин","мас","не зави"],
+    spring: ["мас","жёст","пруж"],
+    physical: ["ось","центр","распредел","размер"],
+    amp: ["амплит","мал","больш"]
+  };
+
+  const tips=[];
+  let score=0;
+
+  const hasMath=need.math.some(k=>text.includes(k));
+  const hasSpring=need.spring.some(k=>text.includes(k));
+  const hasPhys=need.physical.some(k=>text.includes(k));
+  const hasAmp=need.amp.some(k=>text.includes(k));
+
+  if(hasMath) score++; else tips.push("Добавь про математический: длина влияет, масса — нет (в малых колебаниях).");
+  if(hasSpring) score++; else tips.push("Добавь про пружинный: зависит от массы и жёсткости.");
+  if(hasPhys) score++; else tips.push("Добавь про физический: важны ось/распределение массы/размер.");
+  if(hasAmp) score++; else tips.push("Упомяни амплитуду: при малых влияние слабое, при больших может проявляться.");
+
+  let badge="частично";
+  if(score>=4) badge="отлично";
+  else if(score>=3) badge="хорошо";
+  else if(score>=2) badge="начни с 3 маятников";
+  else badge="пока мало";
+
+  document.getElementById("conclBadge").textContent = badge;
+  document.getElementById("conclFeedback").textContent =
+    (score>=3) ? ("Хорошо! " + (tips.length?("Можно улучшить: "+tips.join(" ")):"Все ключевые идеи есть.")) :
+                 ("Пока не хватает: " + tips.join(" "));
+}
+
+/* ===========================
+   12) UI обновление
+=========================== */
+const el = (id)=>document.getElementById(id);
+
+function setActiveMode(mode){
+  sim.mode=mode;
+  document.querySelectorAll(".tab").forEach(b=>{
+    const is=b.dataset.mode===mode;
+    b.classList.toggle("active",is);
+    b.setAttribute("aria-selected",is?"true":"false");
+  });
+
+  document.querySelectorAll(".controlsBlock").forEach(b=>b.style.display="none");
+  el("controls_"+mode).style.display="block";
+
+  const mapName={math:"Математический", spring:"Пружинный", physical:"Физический", compare:"Сравнение"};
+  el("modeLabel").textContent = mapName[mode]||mode;
+
+  resetMeasurement();
+  updateMeasurementUI();
+  setMeasStatus("готово");
+
+  const ph={
+    math:"Меняйте длину и массу, измеряйте период",
+    spring:"Меняйте массу и жёсткость, измеряйте период",
+    physical:"Меняйте ось и размер, измеряйте период",
+    compare:"Сравнивайте два маятника на одном времени"
+  };
+  el("paramHint").textContent=ph[mode]||"Экспериментируйте";
+}
+
+function updateValueLabels(){
+  el("simTime").textContent = `${fmt(sim.t,2)} с`;
+  el("viewScaleLabel").textContent = `${Math.round(sim.viewScale*100)}%`;
+
+  el("mathLVal").textContent = `${fmt(pend.math.L,2)} м`;
+  el("mathMVal").textContent = `${fmt(pend.math.m,2)} кг`;
+  el("mathAVal").textContent = `${Math.round(pend.math.Adeg)}°`;
+
+  el("sprKVal").textContent  = `${fmt(pend.spring.k,1)} Н/м`;
+  el("sprMVal").textContent  = `${fmt(pend.spring.m,2)} кг`;
+  el("sprAVal").textContent  = `${fmt(pend.spring.A,3)} м`;
+  el("sprDVal").textContent  = `${fmt(pend.spring.damp,2)} (усл.)`;
+
+  el("phyLVal").textContent  = `${fmt(pend.physical.L,2)} м`;
+  el("phyMVal").textContent  = `${fmt(pend.physical.m,2)} кг`;
+  el("phyAxisVal").textContent = `${Math.round(pend.physical.axisPct)}%`;
+  el("phyAVal").textContent  = `${Math.round(pend.physical.Adeg)}°`;
+  el("phyDVal").textContent  = `${fmt(pend.physical.damp,2)} (усл.)`;
+
+  let cur="—", amp="Амплитуда: —", inst="Параметры: —";
+  if(sim.mode==="math"){
+    cur=`угол: ${fmt(deg(pend.math.theta),1)}°`;
+    amp=`Амплитуда: ${Math.round(pend.math.Adeg)}°`;
+    inst=`L=${fmt(pend.math.L,2)} м, m=${fmt(pend.math.m,2)} кг`;
+  }else if(sim.mode==="spring"){
+    cur=`смещение: ${fmt(pend.spring.x,3)} м`;
+    amp=`Амплитуда: ${fmt(pend.spring.A,3)} м`;
+    inst=`k=${fmt(pend.spring.k,1)} Н/м, m=${fmt(pend.spring.m,2)} кг`;
+  }else if(sim.mode==="physical"){
+    cur=`угол: ${fmt(deg(pend.physical.theta),1)}°`;
+    amp=`Амплитуда: ${Math.round(pend.physical.Adeg)}°`;
+    inst=`ось=${Math.round(pend.physical.axisPct)}%, L=${fmt(pend.physical.L,2)} м`;
+  }else{
+    cur=`A: ${labelForPend(el("cmpA").value)} • B: ${labelForPend(el("cmpB").value)}`;
+    amp=`Амплитуда: см. настройки каждого`;
+    inst=`Измерения относятся к маятнику A`;
+  }
+
+  el("curValLabel").textContent=cur;
+  el("ampReadout").textContent=amp;
+  el("instReadout").textContent="Параметры: "+inst;
+
+  el("phyWarn").style.display = pend.physical.warn ? "block" : "none";
+}
+
+/* ===========================
+   13) Управление: события
+=========================== */
+function applyAmpRanges(){
+  if(sim.ampMode==="small"){
+    el("mathA").max="15";
+    el("phyA").max="15";
+    el("sprA").max="0.25";
+
+    pend.math.Adeg=clamp(pend.math.Adeg,2,15);
+    pend.physical.Adeg=clamp(pend.physical.Adeg,2,15);
+
+    el("mathA").value=String(pend.math.Adeg);
+    el("phyA").value=String(pend.physical.Adeg);
+  }else{
+    el("mathA").max="70";
+    el("phyA").max="70";
+    el("sprA").max="0.35";
+
+    pend.math.Adeg=clamp(pend.math.Adeg,2,70);
+    pend.physical.Adeg=clamp(pend.physical.Adeg,2,70);
+
+    el("mathA").value=String(pend.math.Adeg);
+    el("phyA").value=String(pend.physical.Adeg);
+  }
+  setInitialAmplitude("math");
+  setInitialAmplitude("spring");
+  setInitialAmplitude("physical");
+}
+
+function setInitialAmplitude(type){
+  if(type==="math"){ pend.math.theta=rad(pend.math.Adeg); pend.math.omega=0; }
+  if(type==="spring"){ pend.spring.x=pend.spring.A; pend.spring.v=0; }
+  if(type==="physical"){ pend.physical.theta=rad(pend.physical.Adeg); pend.physical.omega=0; }
+}
+
+function resetAll(){
+  sim.running=false;
+  sim.t=0;
+  sim.lastReal=nowMs();
+
+  resetMeasurement();
+  setMeasStatus("готово");
+  updateMeasurementUI();
+
+  setInitialAmplitude("math");
+  setInitialAmplitude("spring");
+  setInitialAmplitude("physical");
+
+  for(const k of ["math","spring","physical"]){
+    pend[k].series.t=[]; pend[k].series.y=[]; pend[k].series.v=[];
+    pend[k]._sampleAcc=0;
+  }
+
+  graphState.periodPlot.points=[];
+  graphState.periodPlot.built=false;
+}
+
+function bindUI(){
+  document.querySelectorAll(".tab").forEach(b=>{
+    b.addEventListener("click", ()=>setActiveMode(b.dataset.mode));
+  });
+
+  el("btnStart").addEventListener("click", ()=>{ sim.running=true; sim.lastReal=nowMs(); });
+  el("btnPause").addEventListener("click", ()=>{ sim.running=false; });
+  el("btnReset").addEventListener("click", resetAll);
+
+  el("timeScaleSeg").querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      el("timeScaleSeg").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      sim.timeScale = Number(btn.dataset.ts);
+    });
+  });
+
+  el("viewScale").addEventListener("input",(e)=>setViewScale(Number(e.target.value)/100));
+  el("viewMinus").addEventListener("click", ()=>setViewScale(sim.viewScale*0.92));
+  el("viewPlus").addEventListener("click", ()=>setViewScale(sim.viewScale*1.08));
+  el("viewReset").addEventListener("click", ()=>setViewScale(1.0));
+
+  el("ampModeSeg").querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      el("ampModeSeg").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      sim.ampMode = btn.dataset.ampmode;
+      applyAmpRanges();
+    });
+  });
+
+  el("mathL").addEventListener("input",(e)=>pend.math.L=Number(e.target.value));
+  el("mathM").addEventListener("input",(e)=>pend.math.m=Number(e.target.value));
+  el("mathA").addEventListener("input",(e)=>{ pend.math.Adeg=Number(e.target.value); setInitialAmplitude("math"); });
+  el("mathAir").addEventListener("change",(e)=>pend.math.air=Number(e.target.value));
+
+  el("sprK").addEventListener("input",(e)=>pend.spring.k=Number(e.target.value));
+  el("sprM").addEventListener("input",(e)=>pend.spring.m=Number(e.target.value));
+  el("sprA").addEventListener("input",(e)=>{ pend.spring.A=Number(e.target.value); setInitialAmplitude("spring"); });
+  el("sprD").addEventListener("input",(e)=>pend.spring.damp=Number(e.target.value));
+
+  el("phyType").addEventListener("change",(e)=>pend.physical.type=e.target.value);
+  el("phyL").addEventListener("input",(e)=>pend.physical.L=Number(e.target.value));
+  el("phyM").addEventListener("input",(e)=>pend.physical.m=Number(e.target.value));
+  el("phyAxis").addEventListener("input",(e)=>pend.physical.axisPct=Number(e.target.value));
+  el("phyA").addEventListener("input",(e)=>{ pend.physical.Adeg=Number(e.target.value); setInitialAmplitude("physical"); });
+  el("phyD").addEventListener("input",(e)=>pend.physical.damp=Number(e.target.value));
+
+  el("cmpA").addEventListener("change", ()=>{ resetMeasurement(); updateMeasurementUI(); setMeasStatus("готово"); });
+  el("cmpB").addEventListener("change", ()=>{ resetMeasurement(); updateMeasurementUI(); setMeasStatus("готово"); });
+
+  el("measN").addEventListener("change",(e)=>meas.N=Number(e.target.value));
+  el("measMode").addEventListener("change",(e)=>{ meas.mode=e.target.value; resetMeasurement(); updateMeasurementUI(); setMeasStatus("готово"); });
+
+  el("measStart").addEventListener("click", ()=>{
+    resetMeasurement();
+    meas.active=true;
+    meas.mode=el("measMode").value;
+    meas.N=Number(el("measN").value);
+    setMeasStatus("жду первую отметку");
+  });
+  el("measMark").addEventListener("click", ()=>{
+    if(el("measMode").value!=="manual"){ setMeasStatus("в авто-режиме кнопка не нужна"); return; }
+    markMeasurement();
+  });
+  el("measCancel").addEventListener("click", ()=>{
+    resetMeasurement();
+    setMeasStatus("отменено");
+    updateMeasurementUI();
+  });
+
+  el("saveRow").addEventListener("click", ()=>{
+    if(!meas.done){ setMeasStatus("сначала измерь период"); return; }
+    const ok = addRowFromMeasurement();
+    if(ok) setMeasStatus("сохранено");
+  });
+
+  el("addRowBtn").addEventListener("click", ()=>{
+    if(!meas.done){
+      alert("Сначала сделайте измерение периода, затем добавляйте строку.");
+      return;
+    }
+    addRowFromMeasurement();
+  });
+
+  el("clearTable").addEventListener("click", ()=>{
+    dataRows.length=0;
+    renderTable();
+    graphState.periodPlot.points=[];
+    graphState.periodPlot.built=false;
+  });
+
+  el("compareRows").addEventListener("click", compareSelectedRows);
+
+  el("exportJson").addEventListener("click", ()=>{
+    const blob=new Blob([JSON.stringify({rows:dataRows},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download="pendulums_lab_data.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  });
+
+  el("buildPeriodPlot").addEventListener("click", buildPeriodPoints);
+
+  el("pauseGraphs").addEventListener("click", ()=>{
+    sim.graphsPaused=!sim.graphsPaused;
+    el("pauseGraphs").textContent = sim.graphsPaused ? "Продолжить графики" : "Пауза графиков";
+  });
+
+  el("checkConclusion").addEventListener("click", checkConclusion);
+  el("clearConclusion").addEventListener("click", ()=>{
+    el("conclusion").value="";
+    el("conclBadge").textContent="пока пусто";
+    el("conclFeedback").textContent="Подсказка: напишите отдельно про математический, пружинный и физический маятник. Формулы не нужны.";
+  });
+
+  // zoom controls
+  document.querySelectorAll("[data-zoom]").forEach(b=>{
+    const map={
+      g1in:()=>setZoom("g1",graphState.g1.zoom*1.15),
+      g1out:()=>setZoom("g1",graphState.g1.zoom/1.15),
+      g1reset:()=>setZoom("g1",1),
+      g2in:()=>setZoom("g2",graphState.g2.zoom*1.15),
+      g2out:()=>setZoom("g2",graphState.g2.zoom/1.15),
+      g2reset:()=>setZoom("g2",1),
+      g3in:()=>setZoom("g3",graphState.g3.zoom*1.15),
+      g3out:()=>setZoom("g3",graphState.g3.zoom/1.15),
+      g3reset:()=>setZoom("g3",1),
+    };
+    b.addEventListener("click", ()=>map[b.dataset.zoom]?.());
+  });
+
+  el("g1ZoomSlider").addEventListener("input",(e)=>setZoom("g1",Number(e.target.value)/100));
+  el("g2ZoomSlider").addEventListener("input",(e)=>setZoom("g2",Number(e.target.value)/100));
+  el("g3ZoomSlider").addEventListener("input",(e)=>setZoom("g3",Number(e.target.value)/100));
+
+  attachWheelZoom(graph1,"g1"); attachWheelZoom(graph2,"g2"); attachWheelZoom(graph3,"g3");
+  attachPinchZoom(graph1,"g1"); attachPinchZoom(graph2,"g2"); attachPinchZoom(graph3,"g3");
+  attachPinchView(mainCanvas);
+
+  applyAmpRanges();
+  renderTasks();
+}
+
+/* ===========================
+   14) Главный цикл requestAnimationFrame
+=========================== */
+function tick(){
+  const realNow=nowMs();
+  let dt=(realNow - sim.lastReal)/1000;
+  sim.lastReal=realNow;
+
+  dt=clamp(dt,0,sim.dtMax);
+  const dtSim=dt*sim.timeScale;
+  sim.dtLast=dtSim;
+
+  if(sim.running){
+    sim.t += dtSim;
+
+    // субшаги для стабильности (особенно на мобиле при скачках dt)
+    const steps=Math.max(1, Math.ceil(dtSim/0.01));
+    const h=dtSim/steps;
+    for(let i=0;i<steps;i++){
+      stepMath(h);
+      stepSpring(h);
+      stepPhysical(h);
+      autoMeasurementTick();
+    }
+  }
+
+  updateValueLabels();
+  drawMain();
+
+  // графики
+  if(!sim.graphsPaused){
+    drawTimeSeries(graph1,"g1");
+    drawTimeSeries(graph2,"g2");
+  }else{
+    // при паузе просто перерисовываем (ось/вид), данные не меняются
+    drawTimeSeries(graph1,"g1");
+    drawTimeSeries(graph2,"g2");
+  }
+  drawPeriodPlot();
+
+  requestAnimationFrame(tick);
+}
+
+/* ===========================
+   15) Инициализация
+=========================== */
+function init(){
+  bindUI();
+  setActiveMode("math");
+  renderTable();
+  updateValueLabels();
+  requestAnimationFrame(tick);
+}
+init();
+</script>
+</body>
+</html>
